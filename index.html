@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مواهب الهواة — تسجيل اللاعبين والفرق</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; margin: 0; padding: 20px; }
+    .box { max-width: 780px; margin: 0 auto; background: #1e293b; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
+    h1 { margin: 0 0 8px; font-size: 1.5rem; }
+    .muted { color: #94a3b8; margin-bottom: 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 0.9rem; margin-bottom: 4px; color: #cbd5e1; }
+    input, select, textarea { width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #475569; background: #0f172a; color: #fff; }
+    button { margin-top: 16px; padding: 12px 18px; border: 0; border-radius: 8px; background: #16a34a; color: #fff; font-weight: 700; cursor: pointer; }
+    .msg { margin-top: 12px; color: #38bdf8; }
+    .note { margin-top: 16px; padding: 12px; border-radius: 8px; background: #0f172a; border: 1px dashed #475569; font-size: 0.9rem; color: #e2e8f0; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>منصة مواهب الهواة</h1>
+    <p class="muted">تسجيل اللاعبين (15 درهم) واشتراكات الفرق والنوادي (100 درهم/سنة).</p>
+
+    <form id="playerForm">
+      <div class="grid">
+        <div>
+          <label>الاسم الكامل</label>
+          <input name="full_name" required />
+        </div>
+        <div>
+          <label>المركز</label>
+          <select name="position" required>
+            <option value="مهاجم / رأس حربة">مهاجم / رأس حربة</option>
+            <option value="جناح">جناح</option>
+            <option value="وسط ميدان">وسط ميدان</option>
+            <option value="مدافع">مدافع</option>
+            <option value="حارس مرمى">حارس مرمى</option>
+          </select>
+        </div>
+        <div>
+          <label>القدم القوية</label>
+          <select name="strong_foot" required>
+            <option value="اليمنى">اليمنى</option>
+            <option value="اليسرى">اليسرى</option>
+            <option value="كلتا القدمين">كلتا القدمين</option>
+          </select>
+        </div>
+        <div>
+          <label>الفريق السابق</label>
+          <input name="prev_club" />
+        </div>
+        <div>
+          <label>الفريق الحالي</label>
+          <input name="current_club" />
+        </div>
+        <div>
+          <label>رقم واتساب (للتواصل مع الفرق المشتركة)</label>
+          <input name="whatsapp" required placeholder="06XXXXXXXX" />
+        </div>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>المسار الرياضي</label>
+        <textarea name="career" rows="3" placeholder="المواسم، الفئات، الإنجازات..."></textarea>
+      </div>
+
+      <div style="margin-top:12px;">
+        <label>رابط فيديو المهارات (YouTube / TikTok / Instagram)</label>
+        <input name="video_url" type="url" placeholder="https://..." />
+      </div>
+
+      <button type="submit">إرسال طلب التسجيل</button>
+      <div id="msg" class="msg"></div>
+    </form>
+
+    <div class="note">
+      <strong>طريقة الأداء (15 درهم):</strong> بعد إرسال الاستمارة، صيفط صورة التوصيل (تحويل بنكي أو وكالة) فواتساب باش يفعّل الأدمن الحساب ديالك.
+    </div>
+  </div>
+
+  <script>
+    // بدّل هاد الرابط برابط Web App ديال Google Apps Script ملي تكمل الخطوة 2
+    const SHEET_WEBHOOK_URL = 'PUT_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    document.getElementById('playerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const msg = document.getElementById('msg');
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      payload.sheet = 'Sheet1';
+      payload.status = 'pending';
+
+      if (SHEET_WEBHOOK_URL.includes('PUT_YOUR_')) {
+        msg.textContent = 'الواجهة خدامة، ولكن خاصك أولاً تحط رابط Apps Script داخل index.html باش توصل المعلومات لـ Google Sheets.';
+        return;
+      }
+
+      msg.textContent = 'جاري الإرسال...';
+      try {
+        await fetch(SHEET_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          body: JSON.stringify(payload)
+        });
+        e.target.reset();
+        msg.textContent = 'تم إرسال طلبك بنجاح! غادي يتفعل الحساب بعد مراجعة الأداء (15 درهم).';
+      } catch {
+        msg.textContent = 'وقع خطأ فالإرسال، عاود جرب من بعد.';
+      }
+    });
+  </script>
+</body>
+</html>
