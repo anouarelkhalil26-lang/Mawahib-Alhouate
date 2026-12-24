@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مواهب الهواة — منصة اللاعبين والفرق</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06101d;
+      --surface: #0e1c30;
+      --surface-2: #162944;
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --accent: #22c55e;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #f87171;
+      --border: rgba(148, 163, 184, 0.22);
+      --font-ar: "Cairo", system-ui, sans-serif;
+      --font-fr: "Plus Jakarta Sans", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html[dir="rtl"] body { font-family: var(--font-ar); }
+    html[dir="ltr"] body { font-family: var(--font-fr); }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at top, #132c4d 0%, var(--bg) 58%);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 18px; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(6, 16, 29, 0.88);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; }
+    .brand { font-weight: 800; font-size: 1.18rem; display: flex; align-items: center; gap: 8px; }
+    .brand span { color: var(--accent); }
+    .nav-right { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 6px; }
+    .nav-btn {
+      background: transparent; color: var(--muted); border: 1px solid transparent;
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; font-weight: 700; font-family: inherit;
+    }
+    .nav-btn.active, .nav-btn:hover { color: var(--text); background: var(--surface-2); border-color: var(--border); }
+    .lang-switch { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; background: var(--surface); }
+    .lang-btn { border: 0; background: transparent; color: var(--muted); padding: 6px 11px; cursor: pointer; font-weight: 800; font-size: 0.82rem; font-family: inherit; }
+    .lang-btn.active { background: var(--accent); color: #052e16; }
+
+    .hero { padding: 34px 0 22px; display: grid; grid-template-columns: 1.25fr 0.95fr; gap: 20px; }
+    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+    .hero-card, .card {
+      background: linear-gradient(180deg, rgba(22,41,68,0.94), rgba(14,28,48,0.98));
+      border: 1px solid var(--border); border-radius: 18px; padding: 24px;
+    }
+    h1 { margin: 0 0 12px; font-size: clamp(1.55rem, 3vw, 2.35rem); line-height: 1.25; }
+    .lead { color: var(--muted); margin: 0 0 18px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      border: 0; border-radius: 12px; padding: 11px 16px; font-weight: 700; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px; font-family: inherit;
+    }
+    .btn-primary { background: var(--accent); color: #052e16; }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-amber { background: var(--amber); color: #1f1300; }
+    .btn-blue { background: var(--blue); color: #041d2c; }
+
+    .promo-banner {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 16px; border-radius: 14px; margin-bottom: 14px;
+      background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.45); color: #dcfce7; font-weight: 700;
+    }
+    .promo-pill { background: var(--accent); color: #052e16; padding: 3px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 800; }
+    .organizer-card {
+      margin-top: 14px; padding: 12px 16px; border-radius: 14px;
+      background: var(--surface); border: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between; font-size: 0.9rem;
+    }
+    .pricing-grid { display: grid; gap: 12px; }
+    .price-box { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; }
+    .price { font-size: 1.55rem; font-weight: 800; color: var(--accent); }
+    .price small { font-size: 0.86rem; color: var(--muted); font-weight: 600; }
+
+    section.section { display: none; padding: 18px 0 54px; }
+    section.section.active { display: block; }
+    .filters { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 14px; }
+    input, select, textarea {
+      width: 100%; padding: 10px 12px; border-radius: 10px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit;
+    }
+    label { display: block; font-size: 0.88rem; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+    .upload-box {
+      border: 1px dashed rgba(56, 189, 248, 0.5); border-radius: 12px; padding: 12px;
+      background: rgba(14, 28, 48, 0.7);
+    }
+    .preview-img {
+      margin-top: 8px; max-width: 140px; max-height: 140px; border-radius: 10px;
+      object-fit: cover; display: none; border: 1px solid var(--border);
+    }
+    .players-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(295px, 1fr)); gap: 16px; }
+    .player-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+    }
+    .player-top { display: flex; gap: 12px; align-items: center; }
+    .player-avatar {
+      width: 64px; height: 64px; border-radius: 12px; object-fit: cover;
+      border: 1px solid var(--border); background: var(--surface-2); flex-shrink: 0;
+    }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+    .tag { font-size: 0.78rem; padding: 4px 10px; border-radius: 999px; background: rgba(56,189,248,0.15); color: #7dd3fc; font-weight: 700; }
+    .tag.foot { background: rgba(34,197,94,0.15); color: #86efac; }
+    .locked { background: rgba(245,158,11,0.12); border: 1px dashed rgba(245,158,11,0.5); color: #fcd34d; padding: 10px 12px; border-radius: 10px; font-size: 0.86rem; }
+    .verify-box {
+      display: flex; flex-wrap: wrap; align-items: end; gap: 12px;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 14px 16px; margin-bottom: 16px;
+    }
+    .rib-box {
+      margin-top: 16px; padding: 16px; border-radius: 14px;
+      background: rgba(56, 189, 248, 0.09); border: 1px solid rgba(56, 189, 248, 0.35);
+    }
+    .rib-code {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      margin: 10px 0; padding: 10px 14px; border-radius: 10px; background: var(--bg);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.98rem; direction: ltr; text-align: left;
+    }
+    .notice {
+      margin-top: 14px; padding: 12px 14px; border-radius: 12px;
+      background: rgba(34,197,94,0.14); border: 1px solid rgba(34,197,94,0.38); color: #bbf7d0;
+    }
+    .notice.err { background: rgba(248,113,113,0.14); border-color: rgba(248,113,113,0.4); color: #fecaca; }
+    .plans-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+    footer { border-top: 1px solid var(--border); padding: 24px 0 38px; color: var(--muted); font-size: 0.92rem; background: rgba(6, 16, 29, 0.75); }
+    .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; }
+    .footer-contact { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.72); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { max-width: 560px; width: 100%; max-height: 92vh; overflow-y: auto; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">⚽ <span data-i18n="brandAccent">مواهب</span> <span id="brandRest" style="color:var(--text);">الهواة</span></div>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <button class="nav-btn active" data-tab="home" data-i18n="navHome" type="button">الرئيسية</button>
+          <button class="nav-btn" data-tab="search" data-i18n="navSearch" type="button">فضاء البحث للفرق</button>
+          <button class="nav-btn" data-tab="register" data-i18n="navRegister" type="button">تسجيل لاعب (15 درهم)</button>
+          <button class="nav-btn" data-tab="plans" data-i18n="navPlans" type="button">الاشتراكات</button>
+        </nav>
+        <div class="lang-switch">
+          <button class="lang-btn active" data-lang="ar" type="button">AR</button>
+          <button class="lang-btn" data-lang="fr" type="button">FR</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="tab-home" class="section active">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="promo-banner">
+            <span data-i18n="promoText">🎉 عرض الإطلاق: أول 20 مشترك بالمجان!</span>
+            <span class="promo-pill" id="promoCounter">20 / 20</span>
+          </div>
+          <div class="tag" style="display:inline-block; margin-bottom:10px;" data-i18n="badge">منصة الكشافين، الوكلاء والأندية</div>
+          <h1 data-i18n="heroTitle">فرصتك باش تلقى فريق، وفرصة النادي يلقى الموهبة</h1>
+          <p class="lead" data-i18n="heroLead">
+            ملف رياضي متكامل مع صورة اللاعب، محرك بحث للفرق والوكلاء والمدربين، وحماية للفيديو وأرقام واتساب.
+          </p>
+          <div class="actions">
+            <button class="btn btn-primary" data-jump="register" data-i18n="ctaPlayer" type="button">سجّل كلاعب — 15 درهم</button>
+            <button class="btn btn-secondary" data-jump="search" data-i18n="ctaBrowse" type="button">تصفح اللاعبين</button>
+            <button class="btn btn-amber" id="openClubModalHero" data-i18n="ctaClub" type="button">تسجيل فريق — 100 درهم/سنة</button>
+            <button class="btn btn-blue" id="openAgentModalHero" data-i18n="ctaAgent" type="button">وكيل / مدرب — 50 درهم/سنة</button>
+          </div>
+          <div class="organizer-card">
+            <div><strong>المسؤول:</strong> Anouar Elkhalil</div>
+            <div><a href="mailto:anouarelkhalil26@gmail.com">anouarelkhalil26@gmail.com</a></div>
+            <div><a href="tel:0649873754">0649873754</a></div>
+          </div>
+          <div class="rib-box">
+            <strong data-i18n="ribTitle">التحويل البنكي المباشر (RIB)</strong>
+            <div class="rib-code">
+              <span id="ribDisplay">007010000668870030047580</span>
+              <button class="btn btn-secondary" id="copyRibBtn" style="padding:6px 12px;" data-i18n="copyRib" type="button">نسخ RIB</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card pricing-grid">
+          <div class="price-box">
+            <div>تسجيل اللاعب</div>
+            <div class="price">15 درهم <small>/ للملف</small></div>
+            <div class="lead" style="font-size:0.88rem; margin:6px 0 0;">صورة اللاعب + المسار الرياضي + رابط الفيديو + وصل الخلاص.</div>
+          </div>
+          <div class="price-box">
+            <div>اشتراك الفرق والنوادي</div>
+            <div class="price">100 درهم <small>/ السنة</small></div>
+            <div class="lead" style="font-size:0.88rem; margin:6px 0 0;">فتح الفيديوهات وأرقام واتساب للتواصل المباشر.</div>
+          </div>
+          <div class="price-box">
+            <div>وكلاء اللاعبين والمدربون</div>
+            <div class="price" style="color:var(--blue);">50 درهم <small>/ السنة</small></div>
+            <div class="lead" style="font-size:0.88rem; margin:6px 0 0;">وصول سنوي لمشاهدة الفيديوهات وبيانات التواصل.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-search" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;" data-i18n="searchTitle">فضاء البحث للفرق، الوكلاء والمدربين</h2>
+
+        <div class="verify-box">
+          <div style="flex:1; min-width:220px;">
+            <label data-i18n="verifyLabel">تحقق من اشتراكك المفعّل (رقم واتساب النادي أو الوكيل/المدرب)</label>
+            <input id="subPhoneInput" type="tel" placeholder="06XXXXXXXX" />
+          </div>
+          <button class="btn btn-primary" id="verifySubBtn" type="button" data-i18n="verifyBtn">تفعيل الوصول</button>
+          <span id="subStatusText" style="font-size:0.88rem; color:var(--muted);"></span>
+        </div>
+
+        <div class="filters">
+          <div><label data-i18n="fQuery">بحث بالاسم أو الفريق</label><input id="qInput" type="search" /></div>
+          <div>
+            <label data-i18n="fPos">المركز</label>
+            <select id="posFilter">
+              <option value="">كل المراكز</option>
+              <option value="striker">مهاجم / رأس حربة</option>
+              <option value="winger">جناح</option>
+              <option value="midfielder">وسط ميدان</option>
+              <option value="defender">مدافع</option>
+              <option value="gk">حارس مرمى</option>
+            </select>
+          </div>
+          <div>
+            <label data-i18n="fFoot">القدم القوية</label>
+            <select id="footFilter">
+              <option value="">الكل</option>
+              <option value="right">اليمنى</option>
+              <option value="left">اليسرى</option>
+              <option value="both">كلتا القدمين</option>
+            </select>
+          </div>
+          <div><label data-i18n="fCity">المدينة</label><input id="cityFilter" type="text" /></div>
+        </div>
+
+        <div class="actions" style="margin-bottom:16px;">
+          <button class="btn btn-primary" id="searchBtn" type="button" data-i18n="searchBtn">بحث</button>
+          <button class="btn btn-secondary" id="resetSearchBtn" type="button" data-i18n="resetBtn">إعادة ضبط</button>
+          <button class="btn btn-secondary" id="refreshLiveBtn" type="button" data-i18n="refreshBtn">تحديث من Google Sheets</button>
+        </div>
+
+        <div id="playersGrid" class="players-grid"></div>
+      </div>
+    </section>
+
+    <section id="tab-register" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;">استمارة تسجيل لاعب (مجاناً لأول 20 مشترك، ثم 15 درهم)</h2>
+        <form id="playerForm">
+          <div class="form-grid">
+            <div><label>الاسم الكامل *</label><input name="full_name" required /></div>
+            <div><label>المدينة *</label><input name="city" required /></div>
+            <div>
+              <label>المركز *</label>
+              <select name="position" required>
+                <option value="striker">مهاجم / رأس حربة</option>
+                <option value="winger">جناح</option>
+                <option value="midfielder">وسط ميدان</option>
+                <option value="defender">مدافع</option>
+                <option value="gk">حارس مرمى</option>
+              </select>
+            </div>
+            <div>
+              <label>القدم القوية *</label>
+              <select name="strong_foot" required>
+                <option value="right">اليمنى</option>
+                <option value="left">اليسرى</option>
+                <option value="both">كلتا القدمين</option>
+              </select>
+            </div>
+            <div><label>الفريق السابق</label><input name="prev_club" /></div>
+            <div><label>الفريق الحالي</label><input name="current_club" /></div>
+            <div><label>رقم واتساب *</label><input name="whatsapp" required placeholder="06XXXXXXXX" /></div>
+            <div><label>رابط فيديو المهارات</label><input name="video_url" type="url" placeholder="https://..." /></div>
+          </div>
+
+          <div class="form-grid" style="margin-top:14px;">
+            <div class="upload-box">
+              <label>صورة اللاعب *</label>
+              <input id="playerPhotoInput" type="file" accept="image/*" required />
+              <img id="playerPhotoPreview" class="preview-img" alt="معاينة صورة اللاعب" />
+            </div>
+            <div class="upload-box">
+              <label>وصل / فيرمو الخلاص (Reçu)</label>
+              <input id="playerReceiptInput" type="file" accept="image/*,.pdf" />
+              <img id="playerReceiptPreview" class="preview-img" alt="معاينة وصل الخلاص" />
+            </div>
+          </div>
+
+          <div style="margin-top:14px;">
+            <label>المسار الرياضي</label>
+            <textarea name="career" rows="3"></textarea>
+          </div>
+          <div class="actions" style="margin-top:16px;">
+            <button class="btn btn-primary" type="submit">إرسال ملف اللاعب</button>
+            <a class="btn btn-secondary" id="sendReceiptPlayerBtn" target="_blank" rel="noopener" href="#">إرسال التوصيل عبر واتساب</a>
+          </div>
+          <div id="playerMsg" class="notice" style="display:none;"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="tab-plans" class="section">
+      <div class="plans-3">
+        <div class="card">
+          <h3 style="margin-top:0;">اللاعبون — 15 درهم</h3>
+          <p class="lead">إدراج الملف الرياضي مع صورة اللاعب ورابط الفيديو.</p>
+          <button class="btn btn-primary" data-jump="register" type="button">سجّل كلاعب — 15 درهم</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">وكلاء اللاعبين والمدربون — 50 درهم / السنة</h3>
+          <p class="lead">مشاهدة فيديوهات اللاعبين، الفلترة، وفتح أرقام واتساب.</p>
+          <button class="btn btn-blue" id="openAgentModalPlans" type="button">وكيل / مدرب — 50 درهم/سنة</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">الفرق والنوادي — 100 درهم / السنة</h3>
+          <p class="lead">بحث متقدم مع فتح كامل للفيديوهات وأرقام واتساب.</p>
+          <button class="btn btn-amber" id="openClubModalPlans" type="button">تسجيل فريق — 100 درهم/سنة</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تسجيل فريق -->
+  <div id="clubModal" class="modal-backdrop">
+    <div class="card modal">
+      <h3 style="margin-top:0;">تسجيل فريق أو نادي (100 درهم / السنة)</h3>
+      <form id="clubForm">
+        <div class="form-grid">
+          <div><label>اسم النادي *</label><input name="club_name" required /></div>
+          <div><label>القسم / العصبة *</label><input name="division" required /></div>
+          <div><label>المدينة *</label><input name="city" required /></div>
+          <div><label>رقم واتساب المسؤول *</label><input name="whatsapp" required placeholder="06XXXXXXXX" /></div>
+        </div>
+        <div class="upload-box" style="margin-top:14px;">
+          <label>وصل / فيرمو الخلاص (Reçu)</label>
+          <input id="clubReceiptInput" type="file" accept="image/*,.pdf" />
+          <img id="clubReceiptPreview" class="preview-img" alt="وصل النادي" />
+        </div>
+        <div class="actions" style="margin-top:16px;">
+          <button class="btn btn-amber" type="submit">إرسال طلب الاشتراك</button>
+          <button class="btn btn-secondary" data-close-modal="clubModal" type="button">إغلاق</button>
+        </div>
+        <div id="clubMsg" class="notice" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- نافذة تسجيل وكيل أو مدرب -->
+  <div id="agentModal" class="modal-backdrop">
+    <div class="card modal">
+      <h3 style="margin-top:0;">اشتراك وكيل لاعبين أو مدرب (50 درهم / السنة)</h3>
+      <form id="agentForm">
+        <div class="form-grid">
+          <div><label>الاسم الكامل *</label><input name="full_name" required /></div>
+          <div>
+            <label>الصفة *</label>
+            <select name="role" required>
+              <option value="agent">وكيل لاعبين</option>
+              <option value="coach">مدرب</option>
+            </select>
+          </div>
+          <div><label>المدينة *</label><input name="city" required /></div>
+          <div><label>رقم واتساب *</label><input name="whatsapp" required placeholder="06XXXXXXXX" /></div>
+        </div>
+        <div class="upload-box" style="margin-top:14px;">
+          <label>وصل / فيرمو الخلاص (Reçu)</label>
+          <input id="agentReceiptInput" type="file" accept="image/*,.pdf" />
+          <img id="agentReceiptPreview" class="preview-img" alt="وصل الوكيل/المدرب" />
+        </div>
+        <div class="actions" style="margin-top:16px;">
+          <button class="btn btn-blue" type="submit">إرسال طلب الاشتراك (50 درهم/سنة)</button>
+          <button class="btn btn-secondary" data-close-modal="agentModal" type="button">إغلاق</button>
+        </div>
+        <div id="agentMsg" class="notice" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <iframe name="gas_submit_frame" style="display:none;"></iframe>
+
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="color:var(--text);">Anouar Elkhalil</strong>
+        <p style="margin:6px 0 0;">مواهب الهواة — أول 20 مشترك بالمجان ثم التحويل البنكي إلى RIB.</p>
+      </div>
+      <div class="footer-contact">
+        <a href="mailto:anouarelkhalil26@gmail.com">anouarelkhalil26@gmail.com</a>
+        <span>•</span>
+        <a href="tel:0649873754">0649873754</a>
+        <span>•</span>
+        <a href="admin.html">لوحة الأدمن (admin.html)</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const BANK_RIB = '007010000668870030047580';
+    const RECEIPT_WHATSAPP = '212649873754';
+    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyUiWvzGcx4YUxeSROOMhxAvhFxJifB4mUubX-KqeQGF8dWXb8iSq7eAyO1akw4EjxRHQ/exec';
+    const LOCAL_PLAYERS_KEY = 'mawahiib_live_players_cache_v1';
+
+    const DEFAULT_PLAYERS = [
+      { full_name: 'مهدي بنعلي', city: 'أكادير', position: 'striker', strong_foot: 'right', prev_club: 'نجاح سوس', current_club: 'حر', career: '14 هدفاً في البطولة الجهوية.', video_url: 'https://youtube.com', whatsapp: '0661000001', photo_url: '', status: 'active' },
+      { full_name: 'أيوب الإدريسي', city: 'إنزكان', position: 'winger', strong_foot: 'left', prev_club: 'أمل إنزكان', current_club: 'اتحاد أيت ملول', career: 'سرعة في التحول الهجومي.', video_url: 'https://tiktok.com', whatsapp: '0661000002', photo_url: '', status: 'active' }
+    ];
+
+    let liveData = { usedFreeSpots: 0, freeLimit: 20, sheets: { Sheet1: [], clubs: [], agents: [] } };
+    let isVerifiedSubscriber = false;
+    const fileData = { playerPhoto: '', playerReceipt: '', clubReceipt: '', agentReceipt: '' };
+
+    const normPhone = (v) => String(v || '').replace(/\D/g, '').replace(/^212/, '0');
+    const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+    function compressImageFile(file, maxW = 480, quality = 0.72) {
+      return new Promise((resolve) => {
+        if (!file) return resolve('');
+        if (!file.type.startsWith('image/')) return resolve(file.name);
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.src = reader.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function bindImageInput(inputId, previewId, key) {
+      document.getElementById(inputId).addEventListener('change', async (e) => {
+        const file = e.target.files?.[0];
+        const dataUrl = await compressImageFile(file, key === 'playerPhoto' ? 320 : 480, 0.65);
+        fileData[key] = dataUrl;
+        const img = document.getElementById(previewId);
+        if (dataUrl && dataUrl.startsWith('data:image')) {
+          img.src = dataUrl;
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+      });
+    }
+
+    function getCachedPlayers() {
+      try {
+        const c = JSON.parse(localStorage.getItem(LOCAL_PLAYERS_KEY) || '[]');
+        return Array.isArray(c) ? c : [];
+      } catch { return []; }
+    }
+    function setCachedPlayers(list) {
+      try { localStorage.setItem(LOCAL_PLAYERS_KEY, JSON.stringify(list.slice(0, 30))); } catch {}
+    }
+
+    function loadLiveData() {
+      return new Promise((resolve) => {
+        const cbName = 'mawahiib_cb_' + Date.now();
+        const script = document.createElement('script');
+        const timer = setTimeout(() => { cleanup(); renderPlayers(); resolve(); }, 4500);
+        function cleanup() {
+          clearTimeout(timer);
+          delete window[cbName];
+          script.remove();
+        }
+        window[cbName] = (json) => {
+          cleanup();
+          if (json && json.ok && json.sheets) {
+            liveData = json;
+            const rem = Math.max(0, Number(json.freeLimit || 20) - Number(json.usedFreeSpots || 0));
+            document.getElementById('promoCounter').textContent = `${rem} / ${json.freeLimit || 20}`;
+          }
+          renderPlayers();
+          resolve();
+        };
+        script.src = `${SHEET_WEBHOOK_URL}?action=list&callback=${cbName}&_=${Date.now()}`;
+        script.onerror = () => { cleanup(); renderPlayers(); resolve(); };
+        document.body.appendChild(script);
+      });
+    }
+
+    function checkSubscriberStatus() {
+      const inputPhone = normPhone(document.getElementById('subPhoneInput').value);
+      const el = document.getElementById('subStatusText');
+      if (!inputPhone) { isVerifiedSubscriber = false; el.textContent = ''; return; }
+      const rows = [...(liveData.sheets?.clubs || []), ...(liveData.sheets?.agents || [])];
+      isVerifiedSubscriber = rows.some(r => String(r.status || '').toLowerCase() === 'active' && normPhone(r.whatsapp) === inputPhone);
+      el.textContent = isVerifiedSubscriber ? '✅ اشتراك مفعّل — الفيديو وواتساب مفتوحان' : '🔒 غير مفعّل بعد أو الرقم غير موجود في المشتركين النشطين';
+      el.style.color = isVerifiedSubscriber ? '#86efac' : '#fcd34d';
+    }
+
+    function renderPlayers() {
+      const q = document.getElementById('qInput').value.trim().toLowerCase();
+      const pos = document.getElementById('posFilter').value;
+      const foot = document.getElementById('footFilter').value;
+      const city = document.getElementById('cityFilter').value.trim().toLowerCase();
+
+      const sheetRows = liveData.sheets?.Sheet1 || [];
+      const cachedRows = getCachedPlayers();
+      const combined = [...sheetRows, ...cachedRows, ...DEFAULT_PLAYERS];
+      const seen = new Set();
+      const players = combined.filter(p => {
+        const key = `${p.full_name || ''}|${p.whatsapp || ''}`;
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+
+      const list = players.filter(p => {
+        const hay = `${p.full_name || ''} ${p.prev_club || ''} ${p.current_club || ''} ${p.career || ''}`.toLowerCase();
+        return (!q || hay.includes(q)) && (!pos || p.position === pos) && (!foot || p.strong_foot === foot) && (!city || String(p.city || '').toLowerCase().includes(city));
+      });
+
+      const grid = document.getElementById('playersGrid');
+      if (!list.length) { grid.innerHTML = '<div class="card">لا يوجد لاعبون مطابقون للبحث.</div>'; return; }
+
+      const posMap = { striker: 'مهاجم / رأس حربة', winger: 'جناح', midfielder: 'وسط ميدان', defender: 'مدافع', gk: 'حارس مرمى' };
+      const footMap = { right: 'اليمنى', left: 'اليسرى', both: 'كلتا القدمين' };
+
+      grid.innerHTML = list.map(p => {
+        const phone = String(p.whatsapp || '').replace(/\D/g, '').replace(/^0/, '212');
+        const avatar = (p.photo_url && String(p.photo_url).startsWith('data:image'))
+          ? `<img class="player-avatar" src="${p.photo_url}" alt="${esc(p.full_name)}" />`
+          : `<div class="player-avatar" style="display:flex;align-items:center;justify-content:center;font-size:1.4rem;">⚽</div>`;
+        const video = isVerifiedSubscriber
+          ? (p.video_url ? `<a class="btn btn-secondary" style="width:100%;justify-content:center;" target="_blank" rel="noopener" href="${esc(p.video_url)}">مشاهدة فيديو المهارات</a>` : '')
+          : `<div class="locked">🎬 الفيديو متاح فقط للمشتركين المفعّلين (فرق 100 درهم أو وكلاء/مدربون 50 درهم/سنة)</div>`;
+        const contact = isVerifiedSubscriber
+          ? `<a class="btn btn-primary" style="width:100%;justify-content:center;" target="_blank" rel="noopener" href="https://wa.me/${phone}">WhatsApp: ${esc(p.whatsapp)}</a>`
+          : `<div class="locked">🔒 رقم واتساب متاح للمشتركين المفعّلين فقط</div>`;
+        return `
+          <article class="player-card">
+            <div>
+              <div class="player-top">
+                ${avatar}
+                <div>
+                  <strong>${esc(p.full_name)}</strong>
+                  <div style="color:var(--muted);font-size:0.85rem;">${esc(p.city || '')}</div>
+                </div>
+              </div>
+              <div class="tags">
+                <span class="tag">${esc(posMap[p.position] || p.position || '')}</span>
+                <span class="tag foot">القدم: ${esc(footMap[p.strong_foot] || p.strong_foot || '')}</span>
+              </div>
+              <div style="font-size:0.88rem;color:var(--muted);">السابق: <strong>${esc(p.prev_club || '-')}</strong> | الحالي: <strong>${esc(p.current_club || '-')}</strong></div>
+              <p style="margin:8px 0 0;font-size:0.9rem;color:#cbd5e1;">${esc(p.career || '')}</p>
+            </div>
+            <div style="display:grid;gap:8px;">${video}${contact}</div>
+          </article>`;
+      }).join('');
+    }
+
+    function postToSheetsHiddenForm(payload) {
+      const form = document.createElement('form');
+      form.method = 'POST';
+      form.action = SHEET_WEBHOOK_URL;
+      form.target = 'gas_submit_frame';
+      form.style.display = 'none';
+      const input = document.createElement('input');
+      input.type = 'hidden';
+      input.name = 'payload';
+      input.value = JSON.stringify(payload);
+      form.appendChild(input);
+      document.body.appendChild(form);
+      form.submit();
+      setTimeout(() => form.remove(), 2000);
+    }
+
+    async function handleSubmit(formEl, sheetName, msgId, photoKey, receiptKey) {
+      const msg = document.getElementById(msgId);
+      const payload = Object.fromEntries(new FormData(formEl).entries());
+      payload.sheet = sheetName;
+      payload.photo_url = photoKey ? (fileData[photoKey] || '') : '';
+      payload.receipt_url = receiptKey ? (fileData[receiptKey] || '') : '';
+
+      if (sheetName === 'Sheet1') {
+        const cached = getCachedPlayers();
+        cached.unshift(payload);
+        setCachedPlayers(cached);
+      }
+
+      postToSheetsHiddenForm(payload);
+      msg.className = 'notice';
+      msg.style.display = 'block';
+      msg.textContent = 'تم إرسال الطلب إلى Google Sheets (مع الصورة/الوصل إن وُجد). سيتم التفعيل بعد المراجعة.';
+      formEl.reset();
+      ['playerPhotoPreview', 'playerReceiptPreview', 'clubReceiptPreview', 'agentReceiptPreview'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.style.display = 'none';
+      });
+      fileData.playerPhoto = fileData.playerReceipt = fileData.clubReceipt = fileData.agentReceipt = '';
+      setTimeout(loadLiveData, 2000);
+    }
+
+    bindImageInput('playerPhotoInput', 'playerPhotoPreview', 'playerPhoto');
+    bindImageInput('playerReceiptInput', 'playerReceiptPreview', 'playerReceipt');
+    bindImageInput('clubReceiptInput', 'clubReceiptPreview', 'clubReceipt');
+    bindImageInput('agentReceiptInput', 'agentReceiptPreview', 'agentReceipt');
+
+    document.getElementById('playerForm').addEventListener('submit', (e) => { e.preventDefault(); handleSubmit(e.target, 'Sheet1', 'playerMsg', 'playerPhoto', 'playerReceipt'); });
+    document.getElementById('clubForm').addEventListener('submit', (e) => { e.preventDefault(); handleSubmit(e.target, 'clubs', 'clubMsg', '', 'clubReceipt'); });
+    document.getElementById('agentForm').addEventListener('submit', (e) => { e.preventDefault(); handleSubmit(e.target, 'agents', 'agentMsg', '', 'agentReceipt'); });
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('section.section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
+      if (tab === 'search') loadLiveData();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+    document.getElementById('searchBtn').addEventListener('click', renderPlayers);
+    document.getElementById('resetSearchBtn').addEventListener('click', () => {
+      ['qInput','posFilter','footFilter','cityFilter'].forEach(id => { document.getElementById(id).value = ''; });
+      renderPlayers();
+    });
+    document.getElementById('refreshLiveBtn').addEventListener('click', loadLiveData);
+    document.getElementById('verifySubBtn').addEventListener('click', () => { checkSubscriberStatus(); renderPlayers(); });
+
+    document.getElementById('copyRibBtn').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(BANK_RIB); } catch {}
+      document.getElementById('copyRibBtn').textContent = 'تم نسخ RIB';
+      setTimeout(() => { document.getElementById('copyRibBtn').textContent = 'نسخ RIB'; }, 1800);
+    });
+
+    const openModal = (id) => document.getElementById(id).classList.add('open');
+    document.getElementById('openClubModalHero').addEventListener('click', () => openModal('clubModal'));
+    document.getElementById('openClubModalPlans').addEventListener('click', () => openModal('clubModal'));
+    document.getElementById('openAgentModalHero').addEventListener('click', () => openModal('agentModal'));
+    document.getElementById('openAgentModalPlans').addEventListener('click', () => openModal('agentModal'));
+    document.querySelectorAll('[data-close-modal]').forEach(btn => btn.addEventListener('click', () => document.getElementById(btn.dataset.closeModal).classList.remove('open')));
+
+    document.getElementById('sendReceiptPlayerBtn').href = `https://wa.me/${RECEIPT_WHATSAPP}?text=${encodeURIComponent('السلام عليكم، ها هو توصيل التحويل البنكي.')}`;
+    renderPlayers();
+    loadLiveData();
+  </script>
+</body>
+</html>
