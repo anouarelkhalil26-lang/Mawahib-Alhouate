@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة الأدمن — مواهب الهواة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06101d;
+      --surface: #0e1c30;
+      --surface-2: #162944;
+      --text: #f8fafc;
+      --muted: #9fb0c7;
+      --accent: #22c55e;
+      --blue: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --border: rgba(148, 163, 184, 0.22);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Cairo", system-ui, sans-serif;
+      background: radial-gradient(circle at top, #132c4d 0%, var(--bg) 60%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px 18px 56px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; margin-bottom: 20px; padding-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(22,41,68,0.95), rgba(14,28,48,0.98));
+      border: 1px solid var(--border); border-radius: 16px; padding: 20px;
+    }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 14px; }
+    .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--accent); }
+    .toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 14px; }
+    .tabs, .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tab-btn, .btn {
+      border: 0; border-radius: 10px; padding: 9px 14px; font-weight: 700; cursor: pointer;
+      font-family: inherit; display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    }
+    .tab-btn { background: var(--surface); color: var(--muted); border: 1px solid var(--border); }
+    .tab-btn.active { background: var(--blue); color: #041d2c; border-color: transparent; }
+    .btn-refresh { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+    .btn-active { background: var(--accent); color: #052e16; }
+    .btn-reject { background: rgba(239,68,68,0.18); color: #fca5a5; border: 1px solid rgba(239,68,68,0.45); }
+    .btn-pending { background: rgba(245,158,11,0.18); color: #fcd34d; border: 1px solid rgba(245,158,11,0.45); }
+    .btn-wa { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.4); }
+    input, select {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--text); font-family: inherit;
+    }
+    .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 780px; background: var(--surface); }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: right; font-size: 0.9rem; }
+    th { background: var(--surface-2); color: #cbd5e1; font-weight: 700; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; display: inline-block; }
+    .badge.pending { background: rgba(245,158,11,0.18); color: #fcd34d; }
+    .badge.active { background: rgba(34,197,94,0.2); color: #86efac; }
+    .badge.rejected { background: rgba(239,68,68,0.2); color: #fca5a5; }
+    .lock-screen { max-width: 420px; margin: 70px auto; text-align: center; }
+    .msg { margin-top: 10px; color: #86efac; font-size: 0.9rem; min-height: 22px; }
+  </style>
+</head>
+<body>
+  <div id="lockScreen" class="card lock-screen">
+    <h2 style="margin-top:0;">لوحة الأدمن — مواهب الهواة</h2>
+    <p style="color:var(--muted); margin-top:0;">Anouar Elkhalil • 0649873754</p>
+    <input id="pinInput" type="password" placeholder="أدخل رمز الدخول (PIN)" style="margin-bottom:12px; text-align:center;" />
+    <button id="unlockBtn" class="btn btn-active" style="width:100%; justify-content:center;" type="button">دخول</button>
+    <div id="lockErr" style="color:#fca5a5; margin-top:10px; font-size:0.88rem;"></div>
+  </div>
+
+  <div id="adminApp" class="container" style="display:none;">
+    <div class="topbar">
+      <div>
+        <h1 style="margin:0; font-size:1.45rem;">إدارة المسجلين والتفعيل</h1>
+        <div style="color:var(--muted); font-size:0.9rem;">مراجعة التوصيل البنكي على RIB: 007010000668870030047580</div>
+      </div>
+      <div class="filters">
+        <a class="btn btn-refresh" href="index.html">العودة للموقع</a>
+        <button id="refreshBtn" class="btn btn-refresh" type="button">تحديث البيانات</button>
+      </div>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">مجموع المسجلين</div><div class="num" id="statTotal">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">قيد الانتظار (pending)</div><div class="num" id="statPending" style="color:var(--amber);">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">مفعّلون (active)</div><div class="num" id="statActive">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">عرض أول 20 مجاناً</div><div class="num" id="statPromo" style="color:var(--blue);">0 / 20</div></div>
+    </div>
+
+    <div class="card">
+      <div class="toolbar">
+        <div class="tabs">
+          <button class="tab-btn active" data-sheet="Sheet1" type="button">اللاعبون (Sheet1)</button>
+          <button class="tab-btn" data-sheet="clubs" type="button">الفرق (clubs)</button>
+          <button class="tab-btn" data-sheet="agents" type="button">الوكلاء والمدربون (agents)</button>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="بحث بالاسم، المدينة أو الهاتف..." />
+          <select id="statusFilter">
+            <option value="">كل الحالات</option>
+            <option value="pending">pending</option>
+            <option value="active">active</option>
+            <option value="rejected">rejected</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead id="tableHead"></thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+      <div id="statusMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyUiWvzGcx4YUxeSROOMhxAvhFxJifB4mUubX-KqeQGF8dWXb8iSq7eAyO1akw4EjxRHQ/exec';
+    const ADMIN_PIN = '2026';
+
+    let currentSheet = 'Sheet1';
+    let dataStore = { usedFreeSpots: 0, freeLimit: 20, sheets: { Sheet1: [], clubs: [], agents: [] } };
+
+    const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    const waLink = (phone) => {
+      const clean = String(phone || '').replace(/\D/g, '').replace(/^0/, '212');
+      return clean ? `https://wa.me/${clean}` : '#';
+    };
+
+    function updateStats() {
+      const all = [
+        ...(dataStore.sheets?.Sheet1 || []),
+        ...(dataStore.sheets?.clubs || []),
+        ...(dataStore.sheets?.agents || [])
+      ];
+      const pending = all.filter(r => String(r.status || '').toLowerCase() === 'pending').length;
+      const active = all.filter(r => String(r.status || '').toLowerCase() === 'active').length;
+      document.getElementById('statTotal').textContent = all.length;
+      document.getElementById('statPending').textContent = pending;
+      document.getElementById('statActive').textContent = active;
+      document.getElementById('statPromo').textContent = `${dataStore.usedFreeSpots || 0} / ${dataStore.freeLimit || 20}`;
+    }
+
+    async function loadData() {
+      const msg = document.getElementById('statusMsg');
+      msg.textContent = 'جاري تحميل البيانات من Google Sheets...';
+      try {
+        const res = await fetch(`${SHEET_WEBHOOK_URL}?action=list`, { cache: 'no-store' });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error(json?.error || 'Load failed');
+        dataStore = json;
+        updateStats();
+        renderTable();
+        msg.textContent = 'تم التحديث بنجاح.';
+      } catch (err) {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'تعذر جلب البيانات: تأكد من صلاحيات Web App (Anyone).';
+      }
+    }
+
+    async function setRowStatus(row, status) {
+      const msg = document.getElementById('statusMsg');
+      msg.style.color = '#fde68a';
+      msg.textContent = `جاري تحديث السطر ${row} إلى ${status}...`;
+      const url = `${SHEET_WEBHOOK_URL}?action=update_status&sheet=${encodeURIComponent(currentSheet)}&row=${row}&status=${encodeURIComponent(status)}`;
+      try {
+        const res = await fetch(url, { cache: 'no-store' });
+        const json = await res.json();
+        if (!json || !json.ok) throw new Error(json?.error || 'Update failed');
+        msg.style.color = '#86efac';
+        msg.textContent = `تم تحديث الحالة إلى ${status}.`;
+        await loadData();
+      } catch {
+        msg.style.color = '#fca5a5';
+        msg.textContent = 'فشل تحديث الحالة، أعد المحاولة.';
+      }
+    }
+
+    function renderTable() {
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+      const st = document.getElementById('statusFilter').value.toLowerCase();
+      const rows = (dataStore.sheets?.[currentSheet] || []).filter(r => {
+        const text = JSON.stringify(r).toLowerCase();
+        const rStatus = String(r.status || 'pending').toLowerCase();
+        return (!q || text.includes(q)) && (!st || rStatus === st);
+      });
+
+      const head = document.getElementById('tableHead');
+      const body = document.getElementById('tableBody');
+
+      if (currentSheet === 'Sheet1') {
+        head.innerHTML = '<tr><th>الاسم</th><th>المدينة</th><th>المركز</th><th>الفريق الحالي</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        body.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${esc(r.full_name)}</strong></td>
+            <td>${esc(r.city)}</td>
+            <td>${esc(r.position)}</td>
+            <td>${esc(r.current_club)}</td>
+            <td>${esc(r.whatsapp)}</td>
+            <td>${esc(r.price_mad ?? 0)} MAD</td>
+            <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
+            <td style="white-space:nowrap; display:flex; gap:6px;">
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+      } else if (currentSheet === 'clubs') {
+        head.innerHTML = '<tr><th>النادي</th><th>القسم/العصبة</th><th>المدينة</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        body.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${esc(r.club_name)}</strong></td>
+            <td>${esc(r.division)}</td>
+            <td>${esc(r.city)}</td>
+            <td>${esc(r.whatsapp)}</td>
+            <td>${esc(r.price_mad ?? 100)} MAD</td>
+            <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
+            <td style="white-space:nowrap; display:flex; gap:6px;">
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+      } else {
+        head.innerHTML = '<tr><th>الاسم</th><th>الصفة</th><th>المدينة</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        body.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${esc(r.full_name)}</strong></td>
+            <td>${esc(r.role)}</td>
+            <td>${esc(r.city)}</td>
+            <td>${esc(r.whatsapp)}</td>
+            <td>${esc(r.price_mad ?? 50)} MAD</td>
+            <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
+            <td style="white-space:nowrap; display:flex; gap:6px;">
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+      }
+    }
+
+    document.getElementById('unlockBtn').addEventListener('click', () => {
+      if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
+        document.getElementById('lockScreen').style.display = 'none';
+        document.getElementById('adminApp').style.display = 'block';
+        loadData();
+      } else {
+        document.getElementById('lockErr').textContent = 'رمز الدخول غير صحيح.';
+      }
+    });
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentSheet = btn.dataset.sheet;
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+        renderTable();
+      });
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', loadData);
+    document.getElementById('searchInput').addEventListener('input', renderTable);
+    document.getElementById('statusFilter').addEventListener('change', renderTable);
+  </script>
+</body>
+</html>
