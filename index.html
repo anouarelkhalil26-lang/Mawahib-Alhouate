@@ -127,4 +127,358 @@
         <button class="nav-btn active" data-tab="home" type="button">الرئيسية</button>
         <button class="nav-btn" data-tab="search" type="button">فضاء البحث للفرق</button>
         <button class="nav-btn" data-tab="register" type="button">تسجيل لاعب (15 درهم)</button>
-        <button class="nav-btn
+        <button class="nav-btn" data-tab="plans" type="button">الاشتراكات</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- الرئيسية -->
+    <section id="tab-home" class="section active">
+      <div class="hero">
+        <div class="hero-card">
+          <div class="tag" style="display:inline-block; margin-bottom:10px;">منصة الكشافين والأندية</div>
+          <h1>فرصتك باش تلقى فريق، وفرصة النادي يلقى الموهبة</h1>
+          <p class="lead">
+            ملف رياضي متكامل للاعبين الهواة (المركز، القدم القوية، المسار الرياضي، فيديو المهارات) مع محرك بحث مباشر للفرق والنوادي.
+          </p>
+          <div class="actions">
+            <button class="btn btn-primary" data-jump="register" type="button">سجّل كلاعب — 15 درهم</button>
+            <button class="btn btn-secondary" data-jump="search" type="button">تصفح اللاعبين</button>
+            <button class="btn btn-amber" id="openClubModalHero" type="button">تسجيل فريق — 100 درهم/سنة</button>
+          </div>
+        </div>
+
+        <div class="card pricing-grid">
+          <div class="price-box">
+            <div>تسجيل اللاعب</div>
+            <div class="price">15 درهم <small>/ للملف</small></div>
+            <div class="lead" style="font-size:0.9rem; margin:6px 0 0;">إضافة المسار الرياضي ورابط الفيديو والظهور في بحث الفرق.</div>
+          </div>
+          <div class="price-box">
+            <div>اشتراك الفرق والنوادي</div>
+            <div class="price">100 درهم <small>/ السنة</small></div>
+            <div class="lead" style="font-size:0.9rem; margin:6px 0 0;">بحث متقدم وفتح أرقام واتساب للتواصل المباشر مع اللاعبين.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- فضاء البحث للفرق -->
+    <section id="tab-search" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;">فضاء البحث للفرق والنوادي</h2>
+        <div class="switch-row">
+          <div>
+            <strong>وضع الفريق المشترك (100 درهم/سنة)</strong>
+            <div style="color:var(--muted); font-size:0.88rem;">فعّله لتجربة كيفاش كتبان أرقام واتساب ديال اللاعبين.</div>
+          </div>
+          <label style="margin:0; display:flex; align-items:center; gap:8px; cursor:pointer;">
+            <input type="checkbox" id="clubSubscribedToggle" style="width:auto;" />
+            <span>مفعّل</span>
+          </label>
+        </div>
+
+        <div class="filters">
+          <div>
+            <label>بحث بالاسم أو الفريق</label>
+            <input id="qInput" type="search" placeholder="مثال: أكادير، مهاجم، حسنية..." />
+          </div>
+          <div>
+            <label>المركز</label>
+            <select id="posFilter">
+              <option value="">كل المراكز</option>
+              <option value="مهاجم / رأس حربة">مهاجم / رأس حربة</option>
+              <option value="جناح">جناح</option>
+              <option value="وسط ميدان">وسط ميدان</option>
+              <option value="مدافع">مدافع</option>
+              <option value="حارس مرمى">حارس مرمى</option>
+            </select>
+          </div>
+          <div>
+            <label>القدم القوية</label>
+            <select id="footFilter">
+              <option value="">الكل</option>
+              <option value="اليمنى">اليمنى</option>
+              <option value="اليسرى">اليسرى</option>
+              <option value="كلتا القدمين">كلتا القدمين</option>
+            </select>
+          </div>
+          <div>
+            <label>المدينة</label>
+            <input id="cityFilter" type="text" placeholder="أكادير، أيت ملول، الدار البيضاء..." />
+          </div>
+        </div>
+
+        <div id="playersGrid" class="players-grid"></div>
+      </div>
+    </section>
+
+    <!-- تسجيل لاعب -->
+    <section id="tab-register" class="section">
+      <div class="card">
+        <h2 style="margin-top:0;">استمارة تسجيل لاعب (15 درهم)</h2>
+        <form id="playerForm">
+          <div class="form-grid">
+            <div>
+              <label>الاسم الكامل *</label>
+              <input name="full_name" required placeholder="مثال: ياسين العمراني" />
+            </div>
+            <div>
+              <label>المدينة *</label>
+              <input name="city" required placeholder="أكادير" />
+            </div>
+            <div>
+              <label>المركز *</label>
+              <select name="position" required>
+                <option value="مهاجم / رأس حربة">مهاجم / رأس حربة</option>
+                <option value="جناح">جناح</option>
+                <option value="وسط ميدان">وسط ميدان</option>
+                <option value="مدافع">مدافع</option>
+                <option value="حارس مرمى">حارس مرمى</option>
+              </select>
+            </div>
+            <div>
+              <label>القدم القوية *</label>
+              <select name="strong_foot" required>
+                <option value="اليمنى">اليمنى</option>
+                <option value="اليسرى">اليسرى</option>
+                <option value="كلتا القدمين">كلتا القدمين</option>
+              </select>
+            </div>
+            <div>
+              <label>الفريق السابق</label>
+              <input name="prev_club" placeholder="مثال: أمل تيزنيت" />
+            </div>
+            <div>
+              <label>الفريق الحالي</label>
+              <input name="current_club" placeholder="مثال: حر / نادي الهواة" />
+            </div>
+            <div>
+              <label>رقم واتساب *</label>
+              <input name="whatsapp" required placeholder="06XXXXXXXX" />
+            </div>
+            <div>
+              <label>رابط فيديو المهارات (YouTube / TikTok / Instagram)</label>
+              <input name="video_url" type="url" placeholder="https://..." />
+            </div>
+          </div>
+          <div style="margin-top:14px;">
+            <label>المسار الرياضي</label>
+            <textarea name="career" rows="3" placeholder="اكتب المواسم، الفئات العمرية، والأهداف أو الإنجازات..."></textarea>
+          </div>
+          <button class="btn btn-primary" style="margin-top:16px;" type="submit">إرسال ملف اللاعب (15 درهم)</button>
+          <div id="playerMsg" class="notice" style="display:none;"></div>
+        </form>
+      </div>
+    </section>
+
+    <!-- الاشتراكات -->
+    <section id="tab-plans" class="section">
+      <div class="hero" style="padding-top:0;">
+        <div class="card">
+          <h3 style="margin-top:0;">اللاعبون — 15 درهم</h3>
+          <p class="lead">إدراج كامل للملف الرياضي ورابط الفيديو داخل محرك البحث.</p>
+          <button class="btn btn-primary" data-jump="register" type="button">تسجيل لاعب</button>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;">الفرق والنوادي — 100 درهم / السنة</h3>
+          <p class="lead">البحث بالمركز والقدم والمدينة + إمكانية فتح أرقام واتساب للتواصل.</p>
+          <button class="btn btn-amber" id="openClubModalPlans" type="button">تسجيل فريق</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- نافذة تسجيل فريق -->
+  <div id="clubModal" class="modal-backdrop">
+    <div class="card modal">
+      <h3 style="margin-top:0;">تسجيل فريق أو نادي (100 درهم / السنة)</h3>
+      <form id="clubForm">
+        <div class="form-grid">
+          <div><label>اسم النادي *</label><input name="club_name" required /></div>
+          <div><label>القسم / العصبة *</label><input name="division" required placeholder="عصبة سوس / هواة" /></div>
+          <div><label>المدينة *</label><input name="city" required /></div>
+          <div><label>رقم واتساب المسؤول *</label><input name="whatsapp" required placeholder="06XXXXXXXX" /></div>
+        </div>
+        <div class="actions" style="margin-top:16px;">
+          <button class="btn btn-amber" type="submit">إرسال طلب الاشتراك</button>
+          <button class="btn btn-secondary" id="closeClubModal" type="button">إغلاق</button>
+        </div>
+        <div id="clubMsg" class="notice" style="display:none;"></div>
+      </form>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; width:100%;">
+      <span>منصة مواهب الهواة — نموذج أولي</span>
+      <a href="admin.html">لوحة الأدمن (admin.html)</a>
+    </div>
+  </footer>
+
+  <script>
+    // اختياري: ضع رابط Web App ديال Google Apps Script هنا لربط التسجيلات بجدولك
+    const SHEET_WEBHOOK_URL = 'PUT_YOUR_APPS_SCRIPT_WEB_APP_URL_HERE';
+
+    const STORAGE_KEY = 'mawahiib_demo_players_v1';
+    const seedPlayers = [
+      {
+        full_name: 'مهدي بنعلي',
+        city: 'أكادير',
+        position: 'مهاجم / رأس حربة',
+        strong_foot: 'اليمنى',
+        prev_club: 'نجاح سوس',
+        current_club: 'حر',
+        career: 'موسمان في فئة الأمل، 14 هدفاً في البطولة الجهوية.',
+        video_url: 'https://youtube.com',
+        whatsapp: '0661000001'
+      },
+      {
+        full_name: 'أيوب الإدريسي',
+        city: 'إنزكان',
+        position: 'جناح',
+        strong_foot: 'اليسرى',
+        prev_club: 'أمل إنزكان',
+        current_club: 'اتحاد أيت ملول',
+        career: 'سرعة في التحول الهجومي وتمريرات حاسمة.',
+        video_url: 'https://tiktok.com',
+        whatsapp: '0661000002'
+      }
+    ];
+
+    function getPlayers() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+        return Array.isArray(saved) && saved.length ? saved : seedPlayers;
+      } catch {
+        return seedPlayers;
+      }
+    }
+
+    function savePlayers(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(v) {
+      return String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    function renderPlayers() {
+      const q = document.getElementById('qInput').value.trim().toLowerCase();
+      const pos = document.getElementById('posFilter').value;
+      const foot = document.getElementById('footFilter').value;
+      const city = document.getElementById('cityFilter').value.trim().toLowerCase();
+      const unlocked = document.getElementById('clubSubscribedToggle').checked;
+
+      const list = getPlayers().filter(p => {
+        const hay = `${p.full_name} ${p.prev_club} ${p.current_club} ${p.career}`.toLowerCase();
+        return (!q || hay.includes(q))
+          && (!pos || p.position === pos)
+          && (!foot || p.strong_foot === foot)
+          && (!city || (p.city || '').toLowerCase().includes(city));
+      });
+
+      const grid = document.getElementById('playersGrid');
+      if (!list.length) {
+        grid.innerHTML = '<div class="card">لا يوجد لاعبون مطابقون للبحث.</div>';
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const cleanPhone = String(p.whatsapp || '').replace(/\D/g, '').replace(/^0/, '212');
+        const contactBox = unlocked
+          ? `<a class="btn btn-primary" style="width:100%; justify-content:center;" target="_blank" rel="noopener" href="https://wa.me/${cleanPhone}">واتساب: ${escapeHtml(p.whatsapp)}</a>`
+          : `<div class="locked">🔒 رقم واتساب متاح للفرق المشتركة (100 درهم/سنة)</div>`;
+
+        const videoLink = p.video_url
+          ? `<a class="btn btn-secondary" style="width:100%; justify-content:center;" target="_blank" rel="noopener" href="${escapeHtml(p.video_url)}">مشاهدة فيديو المهارات</a>`
+          : '';
+
+        return `
+          <article class="player-card">
+            <div>
+              <div style="display:flex; justify-content:space-between; gap:8px; align-items:center;">
+                <strong>${escapeHtml(p.full_name)}</strong>
+                <span style="color:var(--muted); font-size:0.85rem;">${escapeHtml(p.city || '')}</span>
+              </div>
+              <div class="tags">
+                <span class="tag">${escapeHtml(p.position)}</span>
+                <span class="tag foot">القدم: ${escapeHtml(p.strong_foot)}</span>
+              </div>
+              <div style="font-size:0.88rem; color:var(--muted);">
+                السابق: <strong>${escapeHtml(p.prev_club || '-')}</strong> | الحالي: <strong>${escapeHtml(p.current_club || '-')}</strong>
+              </div>
+              <p style="margin:10px 0 0; font-size:0.9rem; color:#cbd5e1;">${escapeHtml(p.career || '')}</p>
+            </div>
+            <div style="display:grid; gap:8px;">
+              ${videoLink}
+              ${contactBox}
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('section.section').forEach(s => s.classList.toggle('active', s.id === `tab-${tab}`));
+      if (tab === 'search') renderPlayers();
+    }
+
+    document.querySelectorAll('.nav-btn').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.tab)));
+    document.querySelectorAll('[data-jump]').forEach(b => b.addEventListener('click', () => switchTab(b.dataset.jump)));
+    ['qInput', 'posFilter', 'footFilter', 'cityFilter', 'clubSubscribedToggle'].forEach(id => {
+      document.getElementById(id).addEventListener('input', renderPlayers);
+      document.getElementById(id).addEventListener('change', renderPlayers);
+    });
+
+    document.getElementById('playerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const payload = Object.fromEntries(fd.entries());
+      payload.sheet = 'Sheet1';
+      payload.status = 'pending';
+
+      const current = getPlayers();
+      current.unshift(payload);
+      savePlayers(current);
+
+      const msg = document.getElementById('playerMsg');
+      msg.style.display = 'block';
+      msg.textContent = 'تمت إضافة الملف في العرض التجريبي. صيفط توصيل 15 درهم عبر التحويل البنكي أو الوكالة لتفعيل الحساب.';
+
+      if (!SHEET_WEBHOOK_URL.includes('PUT_YOUR_')) {
+        try {
+          await fetch(SHEET_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) });
+          msg.textContent += ' وتم إرسال النسخة إلى Google Sheets.';
+        } catch {}
+      }
+      e.target.reset();
+    });
+
+    const clubModal = document.getElementById('clubModal');
+    const openClub = () => clubModal.classList.add('open');
+    const closeClub = () => clubModal.classList.remove('open');
+    document.getElementById('openClubModalHero').addEventListener('click', openClub);
+    document.getElementById('openClubModalPlans').addEventListener('click', openClub);
+    document.getElementById('closeClubModal').addEventListener('click', closeClub);
+
+    document.getElementById('clubForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = Object.fromEntries(new FormData(e.target).entries());
+      payload.sheet = 'clubs';
+      payload.status = 'pending';
+      const msg = document.getElementById('clubMsg');
+      msg.style.display = 'block';
+      msg.textContent = 'تم تسجيل طلب النادي (100 درهم/سنة). سيتم تفعيل الحساب بعد مراجعة التوصيل.';
+      if (!SHEET_WEBHOOK_URL.includes('PUT_YOUR_')) {
+        try { await fetch(SHEET_WEBHOOK_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify(payload) }); } catch {}
+      }
+      e.target.reset();
+    });
+
+    renderPlayers();
+  </script>
+</body>
+</html>
