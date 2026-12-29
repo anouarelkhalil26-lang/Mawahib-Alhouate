@@ -103,6 +103,7 @@
           <button class="tab-btn active" data-sheet="Sheet1" type="button">Joueurs</button>
           <button class="tab-btn" data-sheet="clubs" type="button">Clubs</button>
           <button class="tab-btn" data-sheet="agents" type="button">Agents et entraîneurs</button>
+          <button class="tab-btn" data-sheet="needs" type="button">Besoins des clubs</button>
         </div>
         <div class="filters">
           <input id="searchInput" type="search" placeholder="Rechercher par nom, ville ou téléphone…" />
@@ -130,7 +131,7 @@
     let adminToken = sessionStorage.getItem('mawahib_admin_token') || '';
 
     let currentSheet = 'Sheet1';
-    let dataStore = { usedFreeSpots: 0, freeLimit: 20, sheets: { Sheet1: [], clubs: [], agents: [] } };
+    let dataStore = { usedFreeSpots: 0, freeLimit: 20, sheets: { Sheet1: [], clubs: [], agents: [], needs: [] } };
 
     const esc = (v) => String(v ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
     const waLink = (phone) => {
@@ -265,14 +266,26 @@
               <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">WhatsApp</a>
             </td>
           </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
+      } else if (currentSheet === 'needs') {
+        head.innerHTML = '<tr><th>Club</th><th>Ville</th><th>Type</th><th>Poste</th><th>Description</th><th>WhatsApp</th><th>Statut</th><th>Actions</th></tr>';
+        body.innerHTML = rows.map(r => `
+          <tr>
+            <td><strong>${esc(r.club_name)}</strong></td><td>${esc(r.city)}</td><td>${esc(r.type)}</td><td>${esc(r.position)}</td><td>${esc(r.description)}</td><td>${esc(r.whatsapp)}</td>
+            <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
+            <td style="white-space:nowrap; display:flex; gap:6px;">
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">Activer</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">Refuser</button>
+            </td>
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
       } else {
-        head.innerHTML = '<tr><th>Nom</th><th>Fonction</th><th>Ville</th><th>WhatsApp</th><th>Prix</th><th>Reçu</th><th>Statut</th><th>Actions</th></tr>';
+        head.innerHTML = '<tr><th>Nom</th><th>Fonction</th><th>Ville</th><th>WhatsApp</th><th>Expérience</th><th>Spécialité</th><th>Prix</th><th>Reçu</th><th>Statut</th><th>Actions</th></tr>';
         body.innerHTML = rows.map(r => `
           <tr>
             <td><strong>${esc(r.full_name)}</strong></td>
             <td>${esc(r.role)}</td>
             <td>${esc(r.city)}</td>
             <td>${esc(r.whatsapp)}</td>
+            <td>${esc(r.experience || '—')}</td><td>${esc(r.specialty || '—')}</td>
             <td>${esc(r.price_mad ?? 50)} MAD</td>
             <td>${receiptLink(r.receipt_url)}</td>
             <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
@@ -281,7 +294,7 @@
               <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">Refuser</button>
               <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">WhatsApp</a>
             </td>
-          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
+          </tr>`).join('') || '<tr><td colspan="10" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
       }
     }
 
