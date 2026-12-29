@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="fr" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لوحة الأدمن — مواهب الهواة</title>
+  <title>Administration — Talents amateurs</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -59,7 +59,7 @@
     }
     .table-wrap { overflow-x: auto; border-radius: 12px; border: 1px solid var(--border); }
     table { width: 100%; border-collapse: collapse; min-width: 780px; background: var(--surface); }
-    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: right; font-size: 0.9rem; }
+    th, td { padding: 11px 12px; border-bottom: 1px solid var(--border); text-align: left; font-size: 0.9rem; }
     th { background: var(--surface-2); color: #cbd5e1; font-weight: 700; }
     .badge { padding: 3px 9px; border-radius: 999px; font-size: 0.78rem; font-weight: 800; display: inline-block; }
     .badge.pending { background: rgba(245,158,11,0.18); color: #fcd34d; }
@@ -71,43 +71,43 @@
 </head>
 <body>
   <div id="lockScreen" class="card lock-screen">
-    <h2 style="margin-top:0;">لوحة الأدمن — مواهب الهواة</h2>
+    <h2 style="margin-top:0;">Administration — Talents amateurs</h2>
     <p style="color:var(--muted); margin-top:0;">Anouar Elkhalil • 0649873754</p>
-    <input id="pinInput" type="password" placeholder="أدخل رمز الدخول (PIN)" style="margin-bottom:12px; text-align:center;" />
-    <button id="unlockBtn" class="btn btn-active" style="width:100%; justify-content:center;" type="button">دخول</button>
+    <input id="pinInput" type="password" placeholder="Saisissez votre code d’accès (PIN)" style="margin-bottom:12px; text-align:center;" />
+    <button id="unlockBtn" class="btn btn-active" style="width:100%; justify-content:center;" type="button">Connexion</button>
     <div id="lockErr" style="color:#fca5a5; margin-top:10px; font-size:0.88rem;"></div>
   </div>
 
   <div id="adminApp" class="container" style="display:none;">
     <div class="topbar">
       <div>
-        <h1 style="margin:0; font-size:1.45rem;">إدارة المسجلين والتفعيل</h1>
-        <div style="color:var(--muted); font-size:0.9rem;">مراجعة التوصيل البنكي على RIB: 007010000668870030047580</div>
+        <h1 style="margin:0; font-size:1.45rem;">Gestion des inscriptions et validation</h1>
+        <div style="color:var(--muted); font-size:0.9rem;">Vérification des paiements par virement — RIB : 007010000668870030047580</div>
       </div>
       <div class="filters">
-        <a class="btn btn-refresh" href="index.html">العودة للموقع</a>
-        <button id="refreshBtn" class="btn btn-refresh" type="button">تحديث البيانات</button>
+        <a class="btn btn-refresh" href="index.html">Retour au site</a>
+        <button id="refreshBtn" class="btn btn-refresh" type="button">Actualiser les données</button>
       </div>
     </div>
 
     <div class="stats">
-      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">مجموع المسجلين</div><div class="num" id="statTotal">0</div></div>
-      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">قيد الانتظار (pending)</div><div class="num" id="statPending" style="color:var(--amber);">0</div></div>
-      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">مفعّلون (active)</div><div class="num" id="statActive">0</div></div>
-      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">عرض أول 20 مجاناً</div><div class="num" id="statPromo" style="color:var(--blue);">0 / 20</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">Total des inscriptions</div><div class="num" id="statTotal">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">En attente</div><div class="num" id="statPending" style="color:var(--amber);">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">Actifs</div><div class="num" id="statActive">0</div></div>
+      <div class="stat"><div style="color:var(--muted); font-size:0.85rem;">Offre : 20 premières inscriptions</div><div class="num" id="statPromo" style="color:var(--blue);">0 / 20</div></div>
     </div>
 
     <div class="card">
       <div class="toolbar">
         <div class="tabs">
-          <button class="tab-btn active" data-sheet="Sheet1" type="button">اللاعبون (Sheet1)</button>
-          <button class="tab-btn" data-sheet="clubs" type="button">الفرق (clubs)</button>
-          <button class="tab-btn" data-sheet="agents" type="button">الوكلاء والمدربون (agents)</button>
+          <button class="tab-btn active" data-sheet="Sheet1" type="button">Joueurs</button>
+          <button class="tab-btn" data-sheet="clubs" type="button">Clubs</button>
+          <button class="tab-btn" data-sheet="agents" type="button">Agents et entraîneurs</button>
         </div>
         <div class="filters">
-          <input id="searchInput" type="search" placeholder="بحث بالاسم، المدينة أو الهاتف..." />
+          <input id="searchInput" type="search" placeholder="Rechercher par nom, ville ou téléphone…" />
           <select id="statusFilter">
-            <option value="">كل الحالات</option>
+            <option value="">Tous les statuts</option>
             <option value="pending">pending</option>
             <option value="active">active</option>
             <option value="rejected">rejected</option>
@@ -126,8 +126,8 @@
   </div>
 
   <script>
-    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyUiWvzGcx4YUxeSROOMhxAvhFxJifB4mUubX-KqeQGF8dWXb8iSq7eAyO1akw4EjxRHQ/exec';
-    const ADMIN_PIN = '2026';
+    const SHEET_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxNenhSRJmqJ20_VzNSJ4Ir-mdEOkamlmDQYFop9k9ZdmHbjZQV_rIAYzn9-4c11nA1/exec';
+    let adminToken = sessionStorage.getItem('mawahib_admin_token') || '';
 
     let currentSheet = 'Sheet1';
     let dataStore = { usedFreeSpots: 0, freeLimit: 20, sheets: { Sheet1: [], clubs: [], agents: [] } };
@@ -136,6 +136,19 @@
     const waLink = (phone) => {
       const clean = String(phone || '').replace(/\D/g, '').replace(/^0/, '212');
       return clean ? `https://wa.me/${clean}` : '#';
+    };
+    const receiptLink = (value) => {
+      const v = String(value || '');
+      if (!v) return '<span style="color:var(--muted)">—</span>';
+      if (/^data:(image\/|application\/pdf)/i.test(v)) return `<a class="btn btn-wa" href="${v}" target="_blank" rel="noopener">Voir le reçu</a>`;
+      if (/^https:\/\//i.test(v)) return `<a class="btn btn-wa" href="${esc(v)}" target="_blank" rel="noopener">Voir le reçu</a>`;
+      return '<span style="color:var(--muted)">Format indisponible</span>';
+    };
+    const photoLink = (value) => {
+      const v = String(value || '');
+      if (!v) return '<span style="color:var(--muted)">—</span>';
+      if (/^data:image\//i.test(v) || /^https:\/\//i.test(v)) return `<a href="${v.startsWith('data:') ? v : esc(v)}" target="_blank" rel="noopener">Voir la photo</a>`;
+      return '—';
     };
 
     function updateStats() {
@@ -152,38 +165,55 @@
       document.getElementById('statPromo').textContent = `${dataStore.usedFreeSpots || 0} / ${dataStore.freeLimit || 20}`;
     }
 
+    function jsonpRequest(params) {
+      return new Promise((resolve, reject) => {
+        const callback = 'admin_cb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+        const script = document.createElement('script');
+        const query = new URLSearchParams({ ...params, callback });
+        const timer = setTimeout(() => finish(new Error('Délai de réponse dépassé')), 15000);
+        function finish(error, data) {
+          clearTimeout(timer);
+          delete window[callback];
+          script.remove();
+          error ? reject(error) : resolve(data);
+        }
+        window[callback] = data => finish(null, data);
+        script.onerror = () => finish(new Error('Impossible de contacter Google Apps Script'));
+        script.src = `${SHEET_WEBHOOK_URL}?${query.toString()}&_=${Date.now()}`;
+        document.body.appendChild(script);
+      });
+    }
+
     async function loadData() {
       const msg = document.getElementById('statusMsg');
-      msg.textContent = 'جاري تحميل البيانات من Google Sheets...';
+      msg.style.color = '#86efac';
+      msg.textContent = 'Chargement des données depuis Google Sheets…';
       try {
-        const res = await fetch(`${SHEET_WEBHOOK_URL}?action=list`, { cache: 'no-store' });
-        const json = await res.json();
-        if (!json || !json.ok) throw new Error(json?.error || 'Load failed');
+        const json = await jsonpRequest({ action: 'list', token: adminToken });
+        if (!json || !json.ok || !json.sheets) throw new Error(json?.error || 'Réponse invalide');
         dataStore = json;
         updateStats();
         renderTable();
-        msg.textContent = 'تم التحديث بنجاح.';
+        msg.textContent = 'Données mises à jour.';
       } catch (err) {
         msg.style.color = '#fca5a5';
-        msg.textContent = 'تعذر جلب البيانات: تأكد من صلاحيات Web App (Anyone).';
+        msg.textContent = `Erreur de chargement : ${err.message}`;
       }
     }
 
     async function setRowStatus(row, status) {
       const msg = document.getElementById('statusMsg');
       msg.style.color = '#fde68a';
-      msg.textContent = `جاري تحديث السطر ${row} إلى ${status}...`;
-      const url = `${SHEET_WEBHOOK_URL}?action=update_status&sheet=${encodeURIComponent(currentSheet)}&row=${row}&status=${encodeURIComponent(status)}`;
+      msg.textContent = `Mise à jour de la ligne ${row} : ${status}…`;
       try {
-        const res = await fetch(url, { cache: 'no-store' });
-        const json = await res.json();
-        if (!json || !json.ok) throw new Error(json?.error || 'Update failed');
+        const json = await jsonpRequest({ action: 'update_status', sheet: currentSheet, row: String(row), status, token: adminToken });
+        if (!json || !json.ok) throw new Error(json?.error || 'Échec de la mise à jour');
         msg.style.color = '#86efac';
-        msg.textContent = `تم تحديث الحالة إلى ${status}.`;
+        msg.textContent = `Statut mis à jour : ${status}.`;
         await loadData();
-      } catch {
+      } catch (err) {
         msg.style.color = '#fca5a5';
-        msg.textContent = 'فشل تحديث الحالة، أعد المحاولة.';
+        msg.textContent = `Échec de la mise à jour : ${err.message}`;
       }
     }
 
@@ -200,7 +230,7 @@
       const body = document.getElementById('tableBody');
 
       if (currentSheet === 'Sheet1') {
-        head.innerHTML = '<tr><th>الاسم</th><th>المدينة</th><th>المركز</th><th>الفريق الحالي</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        head.innerHTML = '<tr><th>Nom</th><th>Ville</th><th>Poste</th><th>Club actuel</th><th>WhatsApp</th><th>Photo</th><th>Prix</th><th>Reçu</th><th>Statut</th><th>Actions</th></tr>';
         body.innerHTML = rows.map(r => `
           <tr>
             <td><strong>${esc(r.full_name)}</strong></td>
@@ -208,16 +238,18 @@
             <td>${esc(r.position)}</td>
             <td>${esc(r.current_club)}</td>
             <td>${esc(r.whatsapp)}</td>
+            <td>${photoLink(r.photo_url)}</td>
             <td>${esc(r.price_mad ?? 0)} MAD</td>
+            <td>${receiptLink(r.receipt_url)}</td>
             <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
             <td style="white-space:nowrap; display:flex; gap:6px;">
-              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
-              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
-              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">Activer</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">Refuser</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">WhatsApp</a>
             </td>
-          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+          </tr>`).join('') || '<tr><td colspan="10" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
       } else if (currentSheet === 'clubs') {
-        head.innerHTML = '<tr><th>النادي</th><th>القسم/العصبة</th><th>المدينة</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        head.innerHTML = '<tr><th>Club</th><th>Division / Ligue</th><th>Ville</th><th>WhatsApp</th><th>Prix</th><th>Reçu</th><th>Statut</th><th>Actions</th></tr>';
         body.innerHTML = rows.map(r => `
           <tr>
             <td><strong>${esc(r.club_name)}</strong></td>
@@ -225,15 +257,16 @@
             <td>${esc(r.city)}</td>
             <td>${esc(r.whatsapp)}</td>
             <td>${esc(r.price_mad ?? 100)} MAD</td>
+            <td>${receiptLink(r.receipt_url)}</td>
             <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
             <td style="white-space:nowrap; display:flex; gap:6px;">
-              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
-              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
-              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">Activer</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">Refuser</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">WhatsApp</a>
             </td>
-          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
       } else {
-        head.innerHTML = '<tr><th>الاسم</th><th>الصفة</th><th>المدينة</th><th>واتساب</th><th>الثمن</th><th>الحالة</th><th>إجراءات</th></tr>';
+        head.innerHTML = '<tr><th>Nom</th><th>Fonction</th><th>Ville</th><th>WhatsApp</th><th>Prix</th><th>Reçu</th><th>Statut</th><th>Actions</th></tr>';
         body.innerHTML = rows.map(r => `
           <tr>
             <td><strong>${esc(r.full_name)}</strong></td>
@@ -241,25 +274,36 @@
             <td>${esc(r.city)}</td>
             <td>${esc(r.whatsapp)}</td>
             <td>${esc(r.price_mad ?? 50)} MAD</td>
+            <td>${receiptLink(r.receipt_url)}</td>
             <td><span class="badge ${esc(r.status || 'pending')}">${esc(r.status || 'pending')}</span></td>
             <td style="white-space:nowrap; display:flex; gap:6px;">
-              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">تفعيل</button>
-              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">رفض</button>
-              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">واتساب</a>
+              <button class="btn btn-active" onclick="setRowStatus(${r._row}, 'active')" type="button">Activer</button>
+              <button class="btn btn-reject" onclick="setRowStatus(${r._row}, 'rejected')" type="button">Refuser</button>
+              <a class="btn btn-wa" target="_blank" rel="noopener" href="${waLink(r.whatsapp)}">WhatsApp</a>
             </td>
-          </tr>`).join('') || '<tr><td colspan="7" style="text-align:center; color:var(--muted);">لا توجد بيانات</td></tr>';
+          </tr>`).join('') || '<tr><td colspan="8" style="text-align:center; color:var(--muted);">Aucune donnée</td></tr>';
       }
     }
 
-    document.getElementById('unlockBtn').addEventListener('click', () => {
-      if (document.getElementById('pinInput').value.trim() === ADMIN_PIN) {
+    document.getElementById('unlockBtn').addEventListener('click', async () => {
+      const token = document.getElementById('pinInput').value.trim();
+      const err = document.getElementById('lockErr');
+      if (!token) { err.textContent = 'Veuillez saisir le code administrateur.'; return; }
+      err.textContent = 'Vérification…';
+      try {
+        const result = await jsonpRequest({ action: 'admin_auth', token });
+        if (!result || !result.ok) throw new Error('Code administrateur incorrect.');
+        adminToken = token;
+        sessionStorage.setItem('mawahib_admin_token', token);
         document.getElementById('lockScreen').style.display = 'none';
         document.getElementById('adminApp').style.display = 'block';
         loadData();
-      } else {
-        document.getElementById('lockErr').textContent = 'رمز الدخول غير صحيح.';
-      }
+      } catch (e) { err.textContent = e.message || 'Échec de l’authentification.'; }
     });
+    if (adminToken) {
+      document.getElementById('pinInput').value = adminToken;
+      document.getElementById('unlockBtn').click();
+    }
 
     document.querySelectorAll('.tab-btn').forEach(btn => {
       btn.addEventListener('click', () => {
